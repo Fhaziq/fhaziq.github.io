@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haziq Farhan — IT Professional</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Plus Jakarta Sans', 'sans-serif'],
+          mono: ['Space Mono', 'monospace'],
+        },
+        colors: {
+          bg: '#05080f',
+          surface: '#090e1c',
+          surface2: '#0e1628',
+          cyan: '#00c8ff',
+          green: '#00ffb2',
+        },
+        animation: {
+          'ticker': 'ticker 22s linear infinite',
+          'float': 'float 6s ease-in-out infinite',
+          'blink': 'blink 1s step-end infinite',
+          'fade-up': 'fadeUp 0.7s ease forwards',
+          'pulse-slow': 'pulse 3s ease-in-out infinite',
+        },
+        keyframes: {
+          ticker: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+          float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' } },
+          blink: { '0%,100%': { opacity: '1' }, '50%': { opacity: '0' } },
+          fadeUp: { from: { opacity: '0', transform: 'translateY(28px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+        },
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    background-color: #05080f;
+    color: #b0c4de;
+    cursor: none;
+    overflow-x: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0,200,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  #cursor { position:fixed; width:10px; height:10px; background:#00c8ff; border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); mix-blend-mode:screen; }
+  #cursor-ring { position:fixed; width:34px; height:34px; border:1.5px solid #00c8ff; border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:0.45; transition:width 0.2s,height 0.2s,opacity 0.2s; }
+  ::-webkit-scrollbar { width:3px; }
+  ::-webkit-scrollbar-track { background:#05080f; }
+  ::-webkit-scrollbar-thumb { background:rgba(0,200,255,0.3); border-radius:2px; }
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-d1 { transition-delay:0.1s; }
+  .reveal-d2 { transition-delay:0.2s; }
+  .reveal-d3 { transition-delay:0.3s; }
+  .reveal-d4 { transition-delay:0.4s; }
+  #typed-cursor { display:inline-block; animation:blink 1s step-end infinite; color:#00c8ff; }
+  .skill-bar { width:0%; transition:width 1.2s cubic-bezier(0.4,0,0.2,1); }
+  .exp-card { border-left:2px solid transparent; transition:border-color 0.3s, background 0.3s; }
+  .exp-card:hover { border-left-color:#00c8ff; background:#0e1628; }
+  .project-card .top-line { transform:scaleX(0); transform-origin:left; transition:transform 0.4s ease; }
+  .project-card:hover .top-line { transform:scaleX(1); }
+  .nav-link { position:relative; }
+  .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:#00c8ff; transform:scaleX(0); transition:transform 0.25s; }
+  .nav-link:hover::after, .nav-link.active::after { transform:scaleX(1); }
+  .nav-link.active, .nav-link:hover { color:#00c8ff; }
+  #progress-bar { position:fixed; top:0; left:0; height:2px; background:linear-gradient(90deg,#00c8ff,#00ffb2); z-index:9999; width:0%; transition:width 0.1s; }
+  #back-top { opacity:0; pointer-events:none; transition:opacity 0.3s; }
+  #back-top.show { opacity:1; pointer-events:auto; }
+  .glow-top { position:relative; }
+  .glow-top::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,#00c8ff,transparent); }
+  @media(max-width:768px){ body{cursor:auto;} #cursor,#cursor-ring{display:none;} }
+</style>
+</head>
+<body class="grid-bg">
+
+<div id="progress-bar"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="particles" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.3;"></canvas>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50" style="background:rgba(5,8,15,0.75);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,200,255,0.08);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16">
+    <a href="#hero" class="font-mono font-bold text-white text-sm tracking-widest">HF<span class="text-cyan">.</span></a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#about" class="nav-link font-mono text-xs text-slate-400 uppercase tracking-widest transition-colors">About</a></li>
+      <li><a href="#skills" class="nav-link font-mono text-xs text-slate-400 uppercase tracking-widest transition-colors">Skills</a></li>
+      <li><a href="#experience" class="nav-link font-mono text-xs text-slate-400 uppercase tracking-widest transition-colors">Experience</a></li>
+      <li><a href="#projects" class="nav-link font-mono text-xs text-slate-400 uppercase tracking-widest transition-colors">Projects</a></li>
+      <li><a href="#education" class="nav-link font-mono text-xs text-slate-400 uppercase tracking-widest transition-colors">Education</a></li>
+    </ul>
+    <a href="mailto:haziqfarhan997@gmail.com" class="hidden md:inline-flex items-center gap-2 font-mono text-xs text-cyan uppercase tracking-widest border px-5 py-2.5 transition-all hover:bg-cyan/5" style="border-color:rgba(0,200,255,0.25);">
+      <span class="w-1.5 h-1.5 rounded-full bg-cyan animate-pulse-slow inline-block"></span>Hire Me
+    </a>
+    <button onclick="toggleMenu()" class="md:hidden flex flex-col gap-1.5 p-2" id="hamburger">
+      <span class="w-5 h-px bg-cyan block" id="hb1"></span>
+      <span class="w-5 h-px bg-cyan block" id="hb2"></span>
+      <span class="w-3 h-px bg-cyan block ml-auto" id="hb3"></span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden md:hidden flex-col gap-0 px-6 pb-4 border-t" style="border-color:rgba(0,200,255,0.08);">
+    <a href="#about" onclick="closeMenu()" class="font-mono text-xs text-slate-400 uppercase tracking-widest py-3 block border-b hover:text-cyan transition-colors" style="border-color:rgba(255,255,255,0.04);">About</a>
+    <a href="#skills" onclick="closeMenu()" class="font-mono text-xs text-slate-400 uppercase tracking-widest py-3 block border-b hover:text-cyan transition-colors" style="border-color:rgba(255,255,255,0.04);">Skills</a>
+    <a href="#experience" onclick="closeMenu()" class="font-mono text-xs text-slate-400 uppercase tracking-widest py-3 block border-b hover:text-cyan transition-colors" style="border-color:rgba(255,255,255,0.04);">Experience</a>
+    <a href="#projects" onclick="closeMenu()" class="font-mono text-xs text-slate-400 uppercase tracking-widest py-3 block border-b hover:text-cyan transition-colors" style="border-color:rgba(255,255,255,0.04);">Projects</a>
+    <a href="#education" onclick="closeMenu()" class="font-mono text-xs text-slate-400 uppercase tracking-widest py-3 block hover:text-cyan transition-colors">Education</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(0,200,255,0.07) 0%,transparent 70%);"></div>
+  <div class="absolute top-24 right-1/4 w-80 h-80 pointer-events-none" style="background:radial-gradient(circle,rgba(0,255,178,0.05) 0%,transparent 70%);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full py-20">
+    <div class="grid lg:grid-cols-5 gap-12 items-center">
+
+      <!-- Left -->
+      <div class="lg:col-span-3">
+        <div class="flex items-center gap-3 mb-6 opacity-0 animate-fade-up" style="animation-delay:0.1s;animation-fill-mode:forwards;">
+          <span class="block w-8 h-px bg-cyan"></span>
+          <span class="font-mono text-xs text-cyan uppercase tracking-widest">Open to Opportunities</span>
+          <span class="w-2 h-2 rounded-full bg-cyan animate-pulse-slow inline-block"></span>
+        </div>
+
+        <h1 class="font-extrabold text-white leading-tight mb-3 opacity-0 animate-fade-up" style="font-size:clamp(2rem,4.2vw,3.6rem);animation-delay:0.25s;animation-fill-mode:forwards;">
+          Muhammad<br>Haziq <span class="text-cyan">Farhan</span>
+        </h1>
+
+        <div class="font-mono text-sm text-slate-500 mb-7 opacity-0 animate-fade-up" style="animation-delay:0.4s;animation-fill-mode:forwards;">
+          &gt;&nbsp;<span id="typed-text"></span><span id="typed-cursor">|</span>
+        </div>
+
+        <p class="text-slate-400 text-base leading-relaxed max-w-lg mb-10 opacity-0 animate-fade-up" style="animation-delay:0.55s;animation-fill-mode:forwards;">
+          IT professional specializing in game development, UI/UX design, and technical writing. Pre-World Skills Malaysia Finalist, driven by challenging and innovative technology.
+        </p>
+
+        <div class="flex flex-wrap gap-4 opacity-0 animate-fade-up" style="animation-delay:0.7s;animation-fill-mode:forwards;">
+          <a href="#experience" class="inline-flex items-center gap-2 bg-cyan text-bg font-bold text-sm px-7 py-3 hover:-translate-y-0.5 transition-all" style="transition:box-shadow 0.2s,transform 0.2s;" onmouseover="this.style.boxShadow='0 0 28px rgba(0,200,255,0.45)'" onmouseout="this.style.boxShadow='none'">
+            View Experience
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:haziqfarhan997@gmail.com" class="inline-flex items-center gap-2 text-cyan text-sm font-medium px-7 py-3 transition-all" style="border:1px solid rgba(0,200,255,0.25);" onmouseover="this.style.background='rgba(0,200,255,0.07)';this.style.borderColor='rgba(0,200,255,0.6)'" onmouseout="this.style.background='';this.style.borderColor='rgba(0,200,255,0.25)'">
+            Get In Touch
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-3 mt-12 opacity-0 animate-fade-up" style="animation-delay:0.85s;animation-fill-mode:forwards;">
+          <div class="p-4" style="border:1px solid rgba(0,200,255,0.1);background:#090e1c;">
+            <div class="font-mono font-bold text-cyan text-2xl mb-1" id="count-exp">0</div>
+            <div class="text-slate-500 text-xs">Internships</div>
+          </div>
+          <div class="p-4" style="border:1px solid rgba(0,200,255,0.1);background:#090e1c;">
+            <div class="font-mono font-bold text-cyan text-2xl mb-1" id="count-proj">0</div>
+            <div class="text-slate-500 text-xs">Projects</div>
+          </div>
+          <div class="p-4" style="border:1px solid rgba(0,200,255,0.1);background:#090e1c;">
+            <div class="font-mono font-bold text-cyan text-2xl mb-1" id="count-ach">0</div>
+            <div class="text-slate-500 text-xs">Achievement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right card -->
+      <div class="lg:col-span-2 opacity-0 animate-fade-up" style="animation-delay:0.5s;animation-fill-mode:forwards;">
+        <div class="glow-top" style="border:1px solid rgba(0,200,255,0.14);background:#090e1c;padding:24px;">
+          <!-- Terminal bar -->
+          <div class="flex items-center gap-2 mb-5 pb-4" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+            <span class="w-3 h-3 rounded-full" style="background:rgba(239,68,68,0.7);"></span>
+            <span class="w-3 h-3 rounded-full" style="background:rgba(234,179,8,0.7);"></span>
+            <span class="w-3 h-3 rounded-full" style="background:rgba(34,197,94,0.7);"></span>
+            <span class="font-mono text-xs text-slate-600 ml-2">profile.json</span>
+          </div>
+          <pre class="font-mono text-xs leading-relaxed overflow-x-auto" style="color:#6b7f99;"><span style="color:#4a6a8a;">{</span>
+  <span style="color:#00c8ff;">"name"</span>: <span style="color:#90c490;">"Haziq Farhan"</span>,
+  <span style="color:#00c8ff;">"role"</span>: <span style="color:#90c490;">"IT Professional"</span>,
+  <span style="color:#00c8ff;">"location"</span>: <span style="color:#90c490;">"Kangar, Perlis 🇲🇾"</span>,
+  <span style="color:#00c8ff;">"degree"</span>: <span style="color:#90c490;">"B.IT Game Technology"</span>,
+  <span style="color:#00c8ff;">"skills"</span>: [
+    <span style="color:#90c490;">"UI/UX"</span>, <span style="color:#90c490;">"Blender"</span>,
+    <span style="color:#90c490;">"Figma"</span>, <span style="color:#90c490;">"IoT"</span>,
+    <span style="color:#90c490;">"Copywriting"</span>
+  ],
+  <span style="color:#00c8ff;">"award"</span>: <span style="color:#90c490;">"Pre-WorldSkills Finalist"</span>,
+  <span style="color:#00c8ff;">"status"</span>: <span style="color:#00ffb2;">"available"</span>
+<span style="color:#4a6a8a;">}</span></pre>
+          <div class="mt-5 pt-4 flex flex-col gap-2.5" style="border-top:1px solid rgba(255,255,255,0.05);">
+            <a href="tel:+601121181494" class="flex items-center gap-3 font-mono text-xs transition-colors" style="color:#6b7f99;" onmouseover="this.style.color='#00c8ff'" onmouseout="this.style.color='#6b7f99'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.18 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.53a16 16 0 0 0 6 6l.91-1.01a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +60 11-2118 1494
+            </a>
+            <a href="mailto:haziqfarhan997@gmail.com" class="flex items-center gap-3 font-mono text-xs transition-colors" style="color:#6b7f99;" onmouseover="this.style.color='#00c8ff'" onmouseout="this.style.color='#6b7f99'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              haziqfarhan997@gmail.com
+            </a>
+            <a href="https://linkedin.com/in/fhaziq" target="_blank" class="flex items-center gap-3 font-mono text-xs transition-colors" style="color:#6b7f99;" onmouseover="this.style.color='#00c8ff'" onmouseout="this.style.color='#6b7f99'">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              linkedin.com/in/fhaziq
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+    <span class="font-mono text-xs text-slate-500 tracking-widest uppercase">Scroll</span>
+    <div class="w-px h-10 animate-float" style="background:linear-gradient(to bottom,#00c8ff,transparent);"></div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="relative z-10 overflow-hidden py-3" style="background:#00c8ff;">
+  <div class="flex gap-16 animate-ticker w-max select-none">
+    <div class="flex gap-16">
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ UI/UX Design</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Game Development</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Blender 3D</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Figma</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ IoT Solutions</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Copywriting</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Programming</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Pre-WorldSkills Finalist</span>
+    </div>
+    <div class="flex gap-16" aria-hidden="true">
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ UI/UX Design</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Game Development</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Blender 3D</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Figma</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ IoT Solutions</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Copywriting</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Programming</span>
+      <span class="font-mono text-xs font-bold text-bg uppercase tracking-widest whitespace-nowrap">◆ Pre-WorldSkills Finalist</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="relative z-10" style="border-bottom:1px solid rgba(0,200,255,0.08);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="flex items-center gap-3 mb-4 reveal"><span class="w-6 h-px bg-cyan block"></span><span class="font-mono text-xs text-cyan uppercase tracking-widest">About Me</span></div>
+        <h2 class="font-extrabold text-white text-3xl lg:text-4xl leading-tight mb-6 reveal reveal-d1">
+          Building the intersection of <span class="text-cyan">design</span> &amp; <span class="text-cyan">technology</span>
+        </h2>
+        <p class="text-slate-400 text-base leading-relaxed mb-4 reveal reveal-d2">
+          I'm an IT professional with hands-on experience in game development, UI/UX design, programming, and technical writing. Holding a Bachelor's in IT (Game Technology) from UTeM and a Diploma in Computer Engineering from JMTI.
+        </p>
+        <p class="text-slate-400 text-base leading-relaxed reveal reveal-d3">
+          From designing IoT dashboards to crafting high-converting TikTok copy and building 3D adventure games — I thrive at the crossroads of creativity and code.
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8 reveal reveal-d4">
+          <span class="font-mono text-xs text-cyan px-3 py-1.5" style="border:1px solid rgba(0,200,255,0.25);">🇲🇾 Bahasa Malaysia — Native</span>
+          <span class="font-mono text-xs text-cyan px-3 py-1.5" style="border:1px solid rgba(0,200,255,0.25);">🇬🇧 English — Proficient</span>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="relative p-8 overflow-hidden" style="border:1px solid rgba(0,200,255,0.14);background:#090e1c;">
+          <div class="absolute inset-0" style="background:radial-gradient(ellipse at 50% 0%,rgba(0,200,255,0.06) 0%,transparent 70%);"></div>
+          <div class="relative">
+            <div class="text-4xl mb-4">🏆</div>
+            <div class="font-mono text-xs text-cyan uppercase tracking-widest mb-3">Key Achievement</div>
+            <h3 class="font-bold text-white text-xl mb-3">Pre-World Skills Malaysia — Finalist</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">Competed nationally in IT Software for Business category while independently developing a 3D Adventure-Platformer game that showcased technical excellence.</p>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan animate-pulse-slow"></span>
+              <span class="font-mono text-xs text-cyan">National Competition · Malaysia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ══ -->
+<section id="skills" class="relative z-10" style="background:#090e1c;border-bottom:1px solid rgba(0,200,255,0.08);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+    <div class="flex items-center gap-3 mb-4 reveal"><span class="w-6 h-px bg-cyan block"></span><span class="font-mono text-xs text-cyan uppercase tracking-widest">Capabilities</span></div>
+    <h2 class="font-extrabold text-white text-3xl lg:text-4xl leading-tight mb-14 reveal reveal-d1">Skills &amp; Tools</h2>
+    <div class="grid md:grid-cols-2 gap-10">
+      <div class="space-y-6" id="skills-left">
+        <div class="reveal"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">UI/UX Design</span><span class="font-mono text-xs text-cyan">85%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="85"></div></div></div>
+        <div class="reveal reveal-d1"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">Game Development</span><span class="font-mono text-xs text-cyan">80%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="80"></div></div></div>
+        <div class="reveal reveal-d2"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">Figma</span><span class="font-mono text-xs text-cyan">82%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="82"></div></div></div>
+        <div class="reveal reveal-d3"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">Blender 3D</span><span class="font-mono text-xs text-cyan">75%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="75"></div></div></div>
+      </div>
+      <div class="space-y-6">
+        <div class="reveal"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">Copywriting</span><span class="font-mono text-xs text-cyan">88%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="88"></div></div></div>
+        <div class="reveal reveal-d1"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">IoT</span><span class="font-mono text-xs text-cyan">70%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="70"></div></div></div>
+        <div class="reveal reveal-d2"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">Programming</span><span class="font-mono text-xs text-cyan">76%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="76"></div></div></div>
+        <div class="reveal reveal-d3"><div class="flex justify-between mb-2"><span class="text-white text-sm font-medium">Customer Service</span><span class="font-mono text-xs text-cyan">92%</span></div><div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,0.05);"><div class="skill-bar h-full rounded-full" style="background:linear-gradient(90deg,#00c8ff,#00ffb2);" data-w="92"></div></div></div>
+      </div>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-14 reveal">
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">🎨 Blender</span>
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">🖌️ Figma</span>
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">🔌 IoT</span>
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">✍️ Copywriting</span>
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">🎯 UI/UX</span>
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">🎮 Game Dev</span>
+      <span class="font-mono text-xs text-slate-400 px-4 py-2 cursor-default transition-all" style="border:1px solid rgba(255,255,255,0.08);" onmouseover="this.style.borderColor='rgba(0,200,255,0.4)';this.style.color='#00c8ff'" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color=''">💻 Programming</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience" class="relative z-10" style="border-bottom:1px solid rgba(0,200,255,0.08);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+    <div class="flex items-center gap-3 mb-4 reveal"><span class="w-6 h-px bg-cyan block"></span><span class="font-mono text-xs text-cyan uppercase tracking-widest">Work History</span></div>
+    <h2 class="font-extrabold text-white text-3xl lg:text-4xl leading-tight mb-14 reveal reveal-d1">Experience</h2>
+    <div style="border:1px solid rgba(0,200,255,0.1);">
+
+      <div class="exp-card p-7 lg:p-9 grid lg:grid-cols-4 gap-6 reveal group" style="border-bottom:1px solid rgba(0,200,255,0.06);background:#090e1c;">
+        <div class="lg:col-span-1">
+          <div class="font-mono text-xs text-cyan mb-2">10/2023 – 12/2023</div>
+          <div class="text-sm leading-snug" style="color:#6b7f99;">Berkatpay Sdn Bhd<br><span class="text-xs">Malaysia</span></div>
+          <span class="inline-block mt-3 font-mono text-xs px-2 py-0.5" style="border:1px solid rgba(255,255,255,0.06);color:#4a6480;">Copywriting</span>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="font-bold text-white text-lg mb-1 transition-colors group-hover:text-cyan">Copywriter</h3>
+          <p class="text-sm italic mb-4" style="color:#4a6480;">Digital payment solutions provider</p>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Crafted scroll-stopping TikTok captions and video scripts that increased book sales on TikTok Shop</li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Improved video watch-through rates through strategic narrative structuring and compelling hooks</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card p-7 lg:p-9 grid lg:grid-cols-4 gap-6 reveal reveal-d1 group" style="border-bottom:1px solid rgba(0,200,255,0.06);background:#090e1c;">
+        <div class="lg:col-span-1">
+          <div class="font-mono text-xs text-cyan mb-2">10/2022 – 03/2023</div>
+          <div class="text-sm leading-snug" style="color:#6b7f99;">Blueware Malaysia<br><span class="text-xs">Pulau Pinang</span></div>
+          <span class="inline-block mt-3 font-mono text-xs px-2 py-0.5" style="border:1px solid rgba(255,255,255,0.06);color:#4a6480;">Internship</span>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="font-bold text-white text-lg mb-1 transition-colors group-hover:text-cyan">IT Intern</h3>
+          <p class="text-sm italic mb-4" style="color:#4a6480;">IT solutions provider — innovative technologies</p>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Designed intuitive UI/UX for an IoT-focused website, aligned with client requirements and operational needs</li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Built a user-friendly operations dashboard that streamlined data management and stakeholder communication</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card p-7 lg:p-9 grid lg:grid-cols-4 gap-6 reveal reveal-d2 group" style="border-bottom:1px solid rgba(0,200,255,0.06);background:#090e1c;">
+        <div class="lg:col-span-1">
+          <div class="font-mono text-xs text-cyan mb-2">09/2018 – 03/2023</div>
+          <div class="text-sm leading-snug" style="color:#6b7f99;">Hoya Electronics<br><span class="text-xs">Kedah</span></div>
+          <span class="inline-block mt-3 font-mono text-xs px-2 py-0.5" style="border:1px solid rgba(255,255,255,0.06);color:#4a6480;">Internship</span>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="font-bold text-white text-lg mb-1 transition-colors group-hover:text-cyan">IT Intern</h3>
+          <p class="text-sm italic mb-4" style="color:#4a6480;">Leading optical products and integrated solutions provider</p>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Developed a digital form to streamline the sample analysis request process, drastically reducing manual data entry</li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Built a tracking database for sample requests, improving data management and processing efficiency</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card p-7 lg:p-9 grid lg:grid-cols-4 gap-6 reveal reveal-d3 group" style="background:#090e1c;">
+        <div class="lg:col-span-1">
+          <div class="font-mono text-xs text-cyan mb-2">2021 – 2024</div>
+          <div class="text-sm leading-snug" style="color:#6b7f99;">McDonald's / FoodPanda<br><span class="text-xs">Flash Express · Perlis</span></div>
+          <span class="inline-block mt-3 font-mono text-xs px-2 py-0.5" style="border:1px solid rgba(255,255,255,0.06);color:#4a6480;">Part-time</span>
+        </div>
+        <div class="lg:col-span-3">
+          <h3 class="font-bold text-white text-lg mb-1 transition-colors group-hover:text-cyan">Rider &amp; Courier</h3>
+          <p class="text-sm italic mb-4" style="color:#4a6480;">Delivery and logistics services</p>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-3 text-slate-400 text-sm leading-relaxed"><span class="text-cyan font-mono text-xs mt-0.5 shrink-0">→</span>Delivered excellent customer service, resolved delivery challenges, and maintained high satisfaction ratings</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects" class="relative z-10" style="background:#090e1c;border-bottom:1px solid rgba(0,200,255,0.08);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+    <div class="flex items-center gap-3 mb-4 reveal"><span class="w-6 h-px bg-cyan block"></span><span class="font-mono text-xs text-cyan uppercase tracking-widest">Portfolio</span></div>
+    <h2 class="font-extrabold text-white text-3xl lg:text-4xl leading-tight mb-14 reveal reveal-d1">Projects</h2>
+    <div class="grid md:grid-cols-3 gap-px" style="background:rgba(0,200,255,0.06);border:1px solid rgba(0,200,255,0.08);">
+
+      <div class="project-card p-8 relative overflow-hidden group transition-colors" style="background:#090e1c;" onmouseover="this.style.background='#0e1628'" onmouseout="this.style.background='#090e1c'">
+        <div class="top-line absolute top-0 left-0 right-0 h-0.5" style="background:linear-gradient(90deg,#00c8ff,transparent);"></div>
+        <div class="font-mono font-bold leading-none mb-4" style="font-size:3.5rem;color:rgba(0,200,255,0.07);">01</div>
+        <div class="font-mono text-xs text-cyan mb-3">09/2022 – 05/2023</div>
+        <h3 class="font-bold text-white text-lg mb-2 transition-colors group-hover:text-cyan">3D Adventure-Platformer Game</h3>
+        <p class="text-xs italic mb-3" style="color:#4a6480;">Final Year Project · UTeM</p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">Built a full 3D game in Unity/Blender to study human psychological responses to in-game pressure and stress during gameplay.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">Blender</span>
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">Game Dev</span>
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">3D Design</span>
+        </div>
+      </div>
+
+      <div class="project-card p-8 relative overflow-hidden group transition-colors" style="background:#090e1c;" onmouseover="this.style.background='#0e1628'" onmouseout="this.style.background='#090e1c'">
+        <div class="top-line absolute top-0 left-0 right-0 h-0.5" style="background:linear-gradient(90deg,#00c8ff,transparent);"></div>
+        <div class="font-mono font-bold leading-none mb-4" style="font-size:3.5rem;color:rgba(0,200,255,0.07);">02</div>
+        <div class="font-mono text-xs text-cyan mb-3">09/2017 – 05/2018</div>
+        <h3 class="font-bold text-white text-lg mb-2 transition-colors group-hover:text-cyan">Smart Bulletin Board System</h3>
+        <p class="text-xs italic mb-3" style="color:#4a6480;">Diploma FYP · JMTI</p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">Designed and built an interactive digital bulletin board to replace physical notice boards and improve institutional communication.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">IoT</span>
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">Embedded</span>
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">Digital Systems</span>
+        </div>
+      </div>
+
+      <div class="project-card p-8 relative overflow-hidden group transition-colors" style="background:#090e1c;" onmouseover="this.style.background='#0e1628'" onmouseout="this.style.background='#090e1c'">
+        <div class="top-line absolute top-0 left-0 right-0 h-0.5" style="background:linear-gradient(90deg,#00c8ff,transparent);"></div>
+        <div class="font-mono font-bold leading-none mb-4" style="font-size:3.5rem;color:rgba(0,200,255,0.07);">03</div>
+        <div class="font-mono text-xs text-cyan mb-3">2022 – 2023</div>
+        <h3 class="font-bold text-white text-lg mb-2 transition-colors group-hover:text-cyan">IoT Operations Dashboard</h3>
+        <p class="text-xs italic mb-3" style="color:#4a6480;">Internship Project · Blueware Malaysia</p>
+        <p class="text-slate-400 text-sm leading-relaxed mb-5">Designed a user-friendly operations dashboard for an IoT platform, improving data visibility and cross-team communication.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">UI/UX</span>
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">IoT</span>
+          <span class="font-mono text-xs px-2 py-0.5" style="color:rgba(0,200,255,0.7);border:1px solid rgba(0,200,255,0.15);">Dashboard</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education" class="relative z-10">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-24">
+    <div class="flex items-center gap-3 mb-4 reveal"><span class="w-6 h-px bg-cyan block"></span><span class="font-mono text-xs text-cyan uppercase tracking-widest">Academic Background</span></div>
+    <h2 class="font-extrabold text-white text-3xl lg:text-4xl leading-tight mb-14 reveal reveal-d1">Education</h2>
+    <div class="grid md:grid-cols-2 gap-px" style="background:rgba(0,200,255,0.06);border:1px solid rgba(0,200,255,0.08);">
+      <div class="p-8 lg:p-10 group transition-colors reveal" style="background:#090e1c;" onmouseover="this.style.background='#0e1628'" onmouseout="this.style.background='#090e1c'">
+        <div class="w-12 h-12 flex items-center justify-center mb-6 text-2xl" style="border:1px solid rgba(0,200,255,0.15);">🎓</div>
+        <div class="font-mono text-xs text-cyan mb-3">09/2019 – 05/2023 · Melaka</div>
+        <h3 class="font-bold text-white text-lg mb-2 leading-snug transition-colors group-hover:text-cyan">Bachelor of Information Technology<br><span class="text-cyan">(Game Technology)</span></h3>
+        <p class="text-slate-400 text-sm">Universiti Teknikal Malaysia Melaka (UTeM)</p>
+      </div>
+      <div class="p-8 lg:p-10 group transition-colors reveal reveal-d1" style="background:#090e1c;" onmouseover="this.style.background='#0e1628'" onmouseout="this.style.background='#090e1c'">
+        <div class="w-12 h-12 flex items-center justify-center mb-6 text-2xl" style="border:1px solid rgba(0,200,255,0.15);">📜</div>
+        <div class="font-mono text-xs text-cyan mb-3">06/2016 – 05/2018 · Pulau Pinang</div>
+        <h3 class="font-bold text-white text-lg mb-2 leading-snug transition-colors group-hover:text-cyan">Diploma in<br><span class="text-cyan">Computer Engineering</span></h3>
+        <p class="text-slate-400 text-sm">Japan-Malaysia Technical Institute (JMTI)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="relative z-10" style="background:#090e1c;border-top:1px solid rgba(0,200,255,0.08);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="font-mono font-bold text-white tracking-widest text-sm">HF<span class="text-cyan">.</span></div>
+    <div class="flex items-center gap-6">
+      <a href="mailto:haziqfarhan997@gmail.com" class="font-mono text-xs uppercase tracking-widest transition-colors hover:text-cyan" style="color:#6b7f99;">Email</a>
+      <a href="https://linkedin.com/in/fhaziq" target="_blank" class="font-mono text-xs uppercase tracking-widest transition-colors hover:text-cyan" style="color:#6b7f99;">LinkedIn</a>
+      <a href="tel:+601121181494" class="font-mono text-xs uppercase tracking-widest transition-colors hover:text-cyan" style="color:#6b7f99;">Phone</a>
+    </div>
+    <div class="font-mono text-xs" style="color:#3a4a60;">© 2025 Muhammad Haziq Farhan</div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-8 right-8 z-50 w-10 h-10 flex items-center justify-center transition-all" style="border:1px solid rgba(0,200,255,0.25);background:#090e1c;color:#00c8ff;" onmouseover="this.style.background='rgba(0,200,255,0.1)';this.style.borderColor='rgba(0,200,255,0.6)'" onmouseout="this.style.background='#090e1c';this.style.borderColor='rgba(0,200,255,0.25)'">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+// Cursor
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='52px';ring.style.height='52px';ring.style.opacity='0.75';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px';ring.style.opacity='0.45';});
+});
+
+// Progress bar + back-to-top
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+  const btn=document.getElementById('back-top');
+  window.scrollY>400?btn.classList.add('show'):btn.classList.remove('show');
+});
+
+// Typed text
+const phrases=['IT Professional','Game Developer','UI/UX Designer','Copywriter','IoT Enthusiast'];
+let pi=0,ci=0,del=false;
+const typedEl=document.getElementById('typed-text');
+function typeLoop(){
+  const word=phrases[pi];
+  if(!del){
+    typedEl.textContent=word.slice(0,++ci);
+    if(ci===word.length){del=true;setTimeout(typeLoop,1600);return;}
+    setTimeout(typeLoop,80);
+  } else {
+    typedEl.textContent=word.slice(0,--ci);
+    if(ci===0){del=false;pi=(pi+1)%phrases.length;setTimeout(typeLoop,300);return;}
+    setTimeout(typeLoop,42);
+  }
+}
+typeLoop();
+
+// Scroll reveal
+const revEls=document.querySelectorAll('.reveal');
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+revEls.forEach(el=>revObs.observe(el));
+
+// Skill bars
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar').forEach(b=>b.style.width=b.dataset.w+'%');
+      skillObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('#skills').forEach(s=>skillObs.observe(s));
+
+// Count up
+function countUp(el,target,dur=1300){
+  let s=0,step=target/dur*16;
+  const t=setInterval(()=>{
+    s=Math.min(s+step,target);
+    el.textContent=Math.round(s)+(target>1?'+':'');
+    if(s>=target)clearInterval(t);
+  },16);
+}
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      countUp(document.getElementById('count-exp'),3);
+      countUp(document.getElementById('count-proj'),3);
+      countUp(document.getElementById('count-ach'),1);
+      cntObs.disconnect();
+    }
+  });
+},{threshold:0.5});
+cntObs.observe(document.getElementById('hero'));
+
+// Active nav
+const sects=document.querySelectorAll('section[id]');
+const navLs=document.querySelectorAll('.nav-link');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLs.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+},{threshold:0.35}).observe && sects.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){navLs.forEach(l=>l.classList.remove('active'));const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);if(a)a.classList.add('active');}
+  });
+},{threshold:0.35}).observe(s));
+
+// Mobile menu
+function toggleMenu(){const m=document.getElementById('mobile-menu');m.classList.toggle('hidden');}
+function closeMenu(){document.getElementById('mobile-menu').classList.add('hidden');}
+
+// Particles
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');
+  let w,h,ps=[];
+  function rsz(){w=c.width=window.innerWidth;h=c.height=window.innerHeight;}
+  rsz();window.addEventListener('resize',rsz);
+  class P{
+    constructor(){this.x=Math.random()*w;this.y=Math.random()*h;this.r=Math.random()*1.2+0.3;this.vx=(Math.random()-.5)*.18;this.vy=(Math.random()-.5)*.18;this.a=Math.random()*.6+.2;}
+    update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>w)this.vx*=-1;if(this.y<0||this.y>h)this.vy*=-1;}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(0,200,255,${this.a*.5})`;ctx.fill();}
+  }
+  for(let i=0;i<70;i++)ps.push(new P());
+  function frame(){
+    ctx.clearRect(0,0,w,h);
+    ps.forEach(p=>{p.update();p.draw();});
+    for(let i=0;i<ps.length;i++){
+      for(let j=i+1;j<ps.length;j++){
+        const dx=ps[i].x-ps[j].x,dy=ps[i].y-ps[j].y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<110){ctx.beginPath();ctx.moveTo(ps[i].x,ps[i].y);ctx.lineTo(ps[j].x,ps[j].y);ctx.strokeStyle=`rgba(0,200,255,${(1-d/110)*.07})`;ctx.lineWidth=.5;ctx.stroke();}
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
